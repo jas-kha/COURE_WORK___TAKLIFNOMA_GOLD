@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Taklifnoma Yaratish</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+</head>
+<body class="app-body">
+    <nav class="app-nav">
+        <div class="logo"><a href="index.html">✨ Taklifnoma.uz</a></div>
+        <div class="nav-links">
+            <button class="menu-btn" onclick="document.getElementById('savedSection').scrollIntoView({behavior: 'smooth'})">Saqlanganlar listi</button>
+        </div>
+    </nav>
+
+    <main class="app-container">
+        <section class="editor-section">
+            <div class="editor-panel">
+                <h2>Tadbir sozlamalari</h2>
+                
+                <div class="input-group type-group">
+                    <label for="eventType">Tadbir turini tanlang:</label>
+                    <div class="select-wrapper">
+                        <select id="eventType" onchange="changeEventType()">
+                            <option value="toy">💍 Nikoh To‘yi</option>
+                            <option value="tugilganKun">🎂 Tug‘ilgan kun</option>
+                            <option value="bitiruv">🎓 Bitiruv kechasi</option>
+                            <option value="uchrashuv">🏢 Rasmiy uchrashuv</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div id="dynamicForm" class="dynamic-form-container">
+                </div>
+            </div>
+        </section>
+
+        <section class="preview-section">
+            <div class="canvas-wrapper">
+                <div class="invitation-card" id="cardPreview">
+                </div>
+            </div>
+
+            <div class="preview-actions">
+                <button class="btn btn-save" onclick="saveCard()">💾 Saqlab qo'yish</button>
+                <button class="btn btn-download" onclick="downloadCard()">⬇️ Yuklab olish</button>
+            </div>
+        </section>
+    </main>
+
+    <section id="savedSection" class="saved-cards-section">
+        <h2>Mening taklifnomalarim</h2>
+        <div id="savedCardsGrid" class="cards-grid">
+            <p class="empty-state">Hali hech qanday taklifnoma saqlanmagan.</p>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>
